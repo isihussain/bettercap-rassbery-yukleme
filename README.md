@@ -1,3 +1,64 @@
+Bettercap'i Raspberry Pi 4 Model B'ye kurmak için aşağıdaki adımları izleyebilirsiniz:
+
+**1. Gereksinimler:**
+
+*   Raspberry Pi 4 Model B
+*   Raspberry Pi OS (önceki adıyla Raspbian) yüklü bir SD kart
+*   İnternet bağlantısı
+*   Terminal erişimi (SSH veya doğrudan)
+
+**2. Adımlar:**
+
+*   **Sistemi Güncelleyin:**
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+*   **Gerekli Paketleri Yükleyin:**
+
+```bash
+sudo apt install build-essential libpcap-dev golang
+```
+
+*   **Go Modüllerini İndirin:**
+
+```bash
+go env -w GO111MODULE=on
+go get github.com/bettercap/bettercap
+```
+
+*   **Bettercap'i Kurun:**
+
+```bash
+cd $GOPATH/src/github.com/bettercap/bettercap
+make build
+sudo make install
+```
+
+*   **Bettercap'i Çalıştırın:**
+
+```bash
+sudo bettercap
+```
+
+Bu komut, Bettercap'i varsayılan ayarlarla başlatacaktır. Web arayüzüne erişmek için, Raspberry Pi'nizin IP adresini ve 8080 portunu kullanabilirsiniz (örneğin, `http://192.168.1.100:8080`).
+
+**3. Ek Notlar:**
+
+*   Bettercap'i daha gelişmiş ayarlarla kullanmak için, yapılandırma dosyasını (`~/.bettercap/cap.yml`) düzenleyebilirsiniz.
+*   Bettercap'in web arayüzü varsayılan olarak etkindir. Ancak, dilerseniz komut satırı arayüzünü de kullanabilirsiniz.
+*   Bettercap'in kullanımı yasalara aykırı olabilir. Bu aracı kullanmadan önce, bulunduğunuz ülkedeki yasal düzenlemeleri araştırmanız ve buna göre hareket etmeniz önemlidir.
+
+**4. Sorun Giderme:**
+
+*   Kurulum sırasında herhangi bir sorunla karşılaşırsanız, Bettercap'in GitHub sayfasındaki veya diğer kaynaklardaki yardım ve destek bölümlerine başvurabilirsiniz.
+*   Raspberry Pi ve Linux komutları hakkında daha fazla bilgi edinmek için, çeşitli çevrimiçi kaynaklardan yararlanabilirsiniz.
+
+Umarım bu adımlar Bettercap'i Raspberry Pi'nize başarıyla kurmanıza yardımcı olur.
+
+
 <p align="center">
   <small>Join the project community on our server!</small>
   <br/><br/>
