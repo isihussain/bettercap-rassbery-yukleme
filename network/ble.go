@@ -1,3 +1,4 @@
+//go:build !windows
 // +build !windows
 
 package network
@@ -49,7 +50,7 @@ func (b *BLE) Get(id string) (dev *BLEDevice, found bool) {
 	b.RLock()
 	defer b.RUnlock()
 
-	dev, found = b.devices[id]
+	dev, found = b.devices[NormalizeMac(id)]
 	return
 }
 
@@ -63,6 +64,7 @@ func (b *BLE) AddIfNew(id string, p gatt.Peripheral, a *gatt.Advertisement, rssi
 		dev.LastSeen = time.Now()
 		dev.RSSI = rssi
 		dev.Advertisement = a
+		dev.Device = p
 		if alias != "" {
 			dev.Alias = alias
 		}
@@ -102,6 +104,12 @@ func (b *BLE) Devices() (devices []*BLEDevice) {
 		devices = append(devices, dev)
 	}
 	return
+}
+
+func (b *BLE) NumDevices() int {
+	b.Lock()
+	defer b.Unlock()
+	return len(b.devices)
 }
 
 func (b *BLE) EachDevice(cb func(mac string, d *BLEDevice)) {

@@ -11,8 +11,8 @@ import (
 	"github.com/bettercap/bettercap/v2/session"
 	"github.com/evilsocket/islazy/ops"
 	"github.com/evilsocket/islazy/tui"
-	"github.com/google/gopacket"
-	"github.com/google/gopacket/layers"
+	"github.com/gopacket/gopacket"
+	"github.com/gopacket/gopacket/layers"
 )
 
 // a service has been discovered
@@ -179,7 +179,7 @@ func (mod *ZeroGod) logDNS(src net.IP, dns layers.DNS, isLocal bool) {
 	desc += " :\n"
 
 	for _, q := range dns.Questions {
-		desc += fmt.Sprintf("  Q: %s\n", q)
+		desc += fmt.Sprintf("  Q: %s %s %s\n", q.Name, q.Type, q.Class)
 	}
 	for _, a := range dns.Answers {
 		desc += fmt.Sprintf("  A: %s\n", mod.DNSResourceRecord2String(&a))
@@ -200,6 +200,14 @@ func (mod *ZeroGod) logDNS(src net.IP, dns layers.DNS, isLocal bool) {
 
 func (mod *ZeroGod) onPacket(pkt gopacket.Packet) {
 	mod.Debug("%++v", pkt)
+
+	// sadly the latest available version of gopacket has an unpatched bug :/
+	// https://github.com/bettercap/bettercap/issues/1184
+	defer func() {
+		if err := recover(); err != nil {
+			mod.Error("unexpected error while parsing network packet: %v\n\n%++v", err, pkt)
+		}
+	}()
 
 	netLayer := pkt.NetworkLayer()
 	if netLayer == nil {
